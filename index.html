@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge DC - Uniting Georgetown</title>
+    <style>
+        /* Modern Font from Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* Color Palette from Presentation */
+        :root {
+            --primary-blue: #0A2342;
+            --secondary-orange: #F55523;
+            --light-blue-bg: #F0F4F8;
+            --text-color: #333;
+            --white-color: #FFFFFF;
+        }
+
+        /* General Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--white-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background-color: var(--white-color);
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-orange);
+        }
+
+        .nav-links a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-orange);
+        }
+        
+        .cta-button {
+            background-color: var(--secondary-orange);
+            color: var(--white-color);
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #d9481e;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section with Background Image */
+        .hero {
+            /* Image from Unsplash for a modern, relevant feel */
+            background-image: linear-gradient(rgba(10, 35, 66, 0.8), rgba(10, 35, 66, 0.8)), url('https://images.unsplash.com/photo-1529322409398-94861a249195?q=80&w=2670&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--white-color);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            color: var(--white-color);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 60px;
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--light-blue-bg);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+        
+        .service-card {
+            background-color: var(--white-color);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .service-card ul {
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .service-card li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .service-card p {
+            flex-grow: 1;
+        }
+
+        /* Roadmap Section */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .roadmap-step {
+            padding: 20px;
+        }
+
+        .roadmap-step h3 {
+            color: var(--secondary-orange);
+            margin-bottom: 15px;
+        }
+        
+        .roadmap-step .step-number {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            display: inline-block;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .roadmap-step:hover .step-number {
+            background-color: var(--primary-blue);
+            color: var(--white-color);
+        }
+
+        /* Team Section */
+        #team {
+             background-color: var(--light-blue-bg);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: var(--white-color);
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 4px solid var(--primary-blue);
+        }
+
+        .team-member h4 {
+            margin: 10px 0 5px;
+            font-size: 1.2em;
+            color: var(--primary-blue);
+        }
+        
+        .team-member p {
+            margin: 0;
+            color: var(--secondary-orange);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-blue);
+            color: var(--white-color);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+            font-weight: 300;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links { display: none; } /* Hides nav links on smaller screens for simplicity */
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid, .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="container navbar">
+            <a href="#home" class="logo">BRIDGE<span>DC</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#roadmap">Our Plan</a>
+                <a href="#team">Team</a>
+            </div>
+            <a href="#services" class="cta-button">Get Started</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>UNITING GEORGETOWN</h1>
+            <p>
+                To build a lasting bridge between Georgetown students and DC's local businesses, fostering real-world experiences, student growth, and a stronger community.
+            </p>
+            <a href="#services" class="cta-button">Explore Opportunities</a>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Purpose, Values, & Social Impact</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Our Core Values</h3>
+                    <ul>
+                        <li><strong>Equity:</strong> Ensuring fair access for all students and businesses.</li>
+                        <li><strong>Community:</strong> Strengthening the bond between the university and local DC.</li>
+                        <li><strong>Integrity:</strong> Operating with transparency and building trust with our partners.</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Our Year 1 Impact Goals</h3>
+                    <ul>
+                        <li>Place 150+ students in paid internships or jobs.</li>
+                        <li>Generate $100,000+ in total student wages.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">What We Offer</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div>
+                        <h3>For Students</h3>
+                        <p>Gain access to exclusive career-building opportunities in the DC area at no cost.</p>
+                        <ul>
+                            <li>Curated job and internship listings</li>
+                            <li>Local networking and recruitment events</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="cta-button">Find Your Internship</a>
+                </div>
+                <div class="service-card">
+                    <div>
+                        <h3>For Businesses</h3>
+                        <p>Connect with Georgetown's brightest, most motivated talent to fuel your growth.</p>
+                        <ul>
+                            <li>Post job and internship opportunities</li>
+                            <li>Participate in on-campus & virtual recruitment events</li>
+                            <li>Premium: Featured listings and event sponsorships</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="cta-button">Recruit a Hoya</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="roadmap" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Next Big Steps</h2>
+            <div class="roadmap-grid">
+                <div class="roadmap-step">
+                    <div class="step-number">1</div>
+                    <h3>Pilot Phase</h3>
+                    <p>Test the program with a small group of students (5-10) and local businesses to fine-tune the process.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-number">2</div>
+                    <h3>GT Partnerships</h3>
+                    <p>Solidify partnerships with Georgetown University's departments and career services for long-term support.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-number">3</div>
+                    <h3>Marketing Push</h3>
+                    <p>Drive awareness and attract more businesses and students to the platform, setting the stage for growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section">
+        <div class="container">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://i.imgur.com/Eopu9Iw.jpeg" alt="Photo of Alex Poetshke">
+                    <h4>Alex Poetshke</h4>
+                    <p>CEO</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://i.imgur.com/qhu5CfH.jpeg" alt="Photo of William Ruiz">
+                    <h4>William Ruiz</h4>
+                    <p>CFO</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://i.imgur.com/0CbBJvv.jpeg" alt="Photo of Catalina Recio">
+                    <h4>Catalina Recio</h4>
+                    <p>COO</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://i.imgur.com/HpcpQqd.jpeg" alt="Photo of Andrey Shvets">
+                    <h4>Andrey Shvets</h4>
+                    <p>Head of Marketing</p>
+                </div>
+                 <div class="team-member">
+                    <img src="https://i.imgur.com/Bo9Fcyw.jpeg" alt="Photo of Brisa Salazar">
+                    <h4>Brisa Salazar</h4>
+                    <p>Product Manager</p>
+                </div>
+                <div class="team-member">
+                     <img src="https://i.imgur.com/rZ4TcZ6.jpeg" alt="Photo of Kiran Rao-Kathi">
+                    <h4>Kiran Rao-Kathi</h4>
+                    <p>Head of Data & Analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bridge DC. All Rights Reserved.</p>
+            <p style="font-size: 0.8em; margin-top: 10px;">Committed to Ethical Practices including Data Privacy and Fairness.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
